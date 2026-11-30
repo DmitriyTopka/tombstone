@@ -3560,12 +3560,42 @@ def _g_hero(trace: Optional[dict], video: Optional[str] = None,
     )
 
 
+_G_DESCRIPTION = ("Tombstone stops Kiro runs that go over their credit budget, "
+                  "and this page is the build record of every run it stopped or let finish.")
+
+
+def _g_head_meta(title: str, site: Optional[str]) -> str:
+    """Static head tags for the link preview (R27.1, R27.2). Values are escaped."""
+    esc = functools.partial(html.escape, quote=True)
+    out = f'<meta name="description" content="{esc(_G_DESCRIPTION)}">\n'
+    site = (site or "").strip()
+    if not site:
+        return out
+    base = site if site.endswith("/") else site + "/"
+    alt = "The Tombstone graveyard page: headstones for stopped and finished Kiro runs."
+    pairs = [
+        ("property", "og:type", "website"),
+        ("property", "og:title", title),
+        ("property", "og:description", _G_DESCRIPTION),
+        ("property", "og:url", site),
+        ("property", "og:image", base + "img/graveyard.png"),
+        ("property", "og:image:width", "1280"),
+        ("property", "og:image:height", "800"),
+        ("property", "og:image:alt", alt),
+        ("name", "twitter:card", "summary_large_image"),
+    ]
+    for attr, key, val in pairs:
+        out += f'<meta {attr}="{key}" content="{esc(val)}">\n'
+    return out
+
+
 def render_graveyard(records: list, plots: Optional[dict] = None,
                      included: Optional[dict] = None,
                      receipts: Optional[dict] = None,
                      video: Optional[str] = None, repo: Optional[str] = None,
                      devpost: Optional[str] = None,
-                     samples: Optional[list] = None) -> str:
+                     samples: Optional[list] = None,
+                     site: Optional[str] = None) -> str:
     """Render tombstone records as one static HTML page (R2.6, R2.7, R4.4).
 
     Headstones, plots, the stopped row, unmarked graves and the register are
@@ -3694,6 +3724,7 @@ def render_graveyard(records: list, plots: Optional[dict] = None,
         '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"<title>{esc(header['title'])}</title>\n"
+        f"{_g_head_meta(header['title'], site)}"
         f"<style>\n{_GRAVEYARD_CSS}\n{_RUN_CSS}\n{_HERO_CSS}\n{_BURY_CSS}\n{_scene_css()}\n</style>\n</head>\n<body>\n"
         '<div class="fog" aria-hidden="true"></div>\n'
         f"{_g_hero(run_trace, video, repo, devpost)}"
@@ -3839,7 +3870,8 @@ def write_graveyard(project: Path, out: Optional[Path] = None,
                     autopsy_dirs: Optional[list] = None,
                     video: Optional[str] = None, repo: Optional[str] = None,
                     devpost: Optional[str] = None,
-                    samples: Optional[list] = None) -> Path:
+                    samples: Optional[list] = None,
+                    site: Optional[str] = None) -> Path:
     """Render ``tombstones.json`` of ``project`` and write the page.
 
     Default target is ``.tombstone/graveyard.html``. Reads the store
@@ -3851,7 +3883,7 @@ def write_graveyard(project: Path, out: Optional[Path] = None,
     records, included = merge_includes(store.get("tombstones") or [], includes or [])
     receipts = _collect_receipts(project, records, autopsy_dirs)
     page = render_graveyard(records, read_plot_names(project), included, receipts,
-                            video, repo, devpost, samples)
+                            video, repo, devpost, samples, site)
     target = Path(out).expanduser() if out is not None \
         else project / TOMBSTONE_DIR / "graveyard.html"
     if out is None and not guard(project, target):

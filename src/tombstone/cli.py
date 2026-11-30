@@ -567,7 +567,8 @@ def cmd_graveyard(args: argparse.Namespace) -> int:
         target = tombstones.write_graveyard(
             project, out, loaded, getattr(args, "autopsies", None) or [],
             getattr(args, "video", None) or None, getattr(args, "repo", None) or None,
-            getattr(args, "devpost", None) or None, samples)
+            getattr(args, "devpost", None) or None, samples,
+            getattr(args, "site", None) or None)
     except OSError as exc:
         print(f"tombstone graveyard: could not write: {exc}", file=sys.stderr)
         return 1
@@ -1506,6 +1507,8 @@ def build_parser() -> argparse.ArgumentParser:
                            help="a Kiro V3 sess_* directory offered in 'Bury your own session' (repeatable)")
     graveyard.add_argument("--sample-label", action="append", default=[], metavar="TEXT",
                            help="label of the matching --sample (repeatable)")
+    graveyard.add_argument("--site", default=None, metavar="URL",
+                           help="page URL, adds link preview tags (og:*, twitter:card)")
     graveyard.add_argument("--project", default=None,
                            help="project root (default: found from the working directory)")
     graveyard.set_defaults(func=cmd_graveyard)

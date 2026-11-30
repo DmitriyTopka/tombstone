@@ -4170,6 +4170,126 @@
           "unpriced_reason": null
         }
       ]
+    },
+    {
+      "id": "tombstone/38",
+      "task_id": "38",
+      "name": "Link preview tags and steering split by topic",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 7,
+      "estimate": 0.3546,
+      "actual": 0.2253,
+      "minutes": 0.2517,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-11-30",
+      "turns": [
+        {
+          "session_id": "sess_5a251d45-7e6d-4668-98b6-2ee648095fcb",
+          "turn_id": "194ab407-496f-45cc-8f22-880f17208e30",
+          "requests": 7,
+          "estimate": 1.4184,
+          "actual": 0.901,
+          "minutes": 1.0067,
+          "start": "2026-11-30T08:17:38.751000Z",
+          "end": "2026-11-30T08:18:39.154000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/38.1",
+      "task_id": "38.1",
+      "name": "Head tags in `render_graveyard` and the `--site` option on `tombstone graveyard`",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 7,
+      "estimate": 0.3546,
+      "actual": 0.2253,
+      "minutes": 0.2517,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-11-30",
+      "turns": [
+        {
+          "session_id": "sess_5a251d45-7e6d-4668-98b6-2ee648095fcb",
+          "turn_id": "194ab407-496f-45cc-8f22-880f17208e30",
+          "requests": 7,
+          "estimate": 1.4184,
+          "actual": 0.901,
+          "minutes": 1.0067,
+          "start": "2026-11-30T08:17:38.751000Z",
+          "end": "2026-11-30T08:18:39.154000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/38.2",
+      "task_id": "38.2",
+      "name": "Steering split",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 7,
+      "estimate": 0.3546,
+      "actual": 0.2253,
+      "minutes": 0.2517,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-11-30",
+      "turns": [
+        {
+          "session_id": "sess_5a251d45-7e6d-4668-98b6-2ee648095fcb",
+          "turn_id": "194ab407-496f-45cc-8f22-880f17208e30",
+          "requests": 7,
+          "estimate": 1.4184,
+          "actual": 0.901,
+          "minutes": 1.0067,
+          "start": "2026-11-30T08:17:38.751000Z",
+          "end": "2026-11-30T08:18:39.154000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/38.3",
+      "task_id": "38.3",
+      "name": "Tests",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 7,
+      "estimate": 0.3546,
+      "actual": 0.2253,
+      "minutes": 0.2517,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-11-30",
+      "turns": [
+        {
+          "session_id": "sess_5a251d45-7e6d-4668-98b6-2ee648095fcb",
+          "turn_id": "194ab407-496f-45cc-8f22-880f17208e30",
+          "requests": 7,
+          "estimate": 1.4184,
+          "actual": 0.901,
+          "minutes": 1.0067,
+          "start": "2026-11-30T08:17:38.751000Z",
+          "end": "2026-11-30T08:18:39.154000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
     }
   ]
 }

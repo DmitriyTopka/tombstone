@@ -563,3 +563,19 @@ The package skeleton (pyproject.toml, empty modules, tests/ and tests/fixtures/)
   - [x] 37.4 Caption at 1024 px and no sideways scroll
     - Outside tester rose050505 on 2026-11-28, confirmed by a browser check by Claude: in a 1024 px wide window the skull art still covers the first word or two of the hero caption ("A recorded..."). Separately, at 1024 px the page is 1219 px wide (`document.documentElement.scrollWidth`), because the fog layer `.fogl` and its SVG run to about 2048 px; this was there before task 37. The hero caption SHALL not be covered by the skull, headstone or stones art at any width from 375 to 1920 px (check 375, 768, 1024, 1280, 1440, 1920), and the page SHALL not be wider than the viewport at those widths (fog clipped by its container, for example `overflow:hidden` on the hero or `overflow-x:clip` on the page). The look of the fog and the 375 px layout SHALL stay the same.
     - _Requirements: R26.3, R26.4_
+
+- [x] 38. Link preview tags and steering split by topic
+  - Daily review on 2026-11-30, approved by Dima on 2026-11-30. No change to stop logic, recorded data, the Bury reader or the page layout.
+  - _Requirements: R27.1, R27.2, R27.3, R27.4_
+
+  - [x] 38.1 Head tags in `render_graveyard` and the `--site` option on `tombstone graveyard`
+    - R27.1 and R27.2.
+    - _Requirements: R27.1, R27.2_
+
+  - [x] 38.2 Steering split
+    - R27.3: `project.md`, `graveyard-page.md`, `testing.md` with front matter as specified.
+    - _Requirements: R27.3_
+
+  - [x] 38.3 Tests
+    - With `--site https://example.test/x/` every R27.1 tag is present once with the right value and is escaped; `og:image` is `https://example.test/x/img/graveyard.png`; without `--site` only the description tag is added; the description is under 200 characters with no em dash or en dash; no network APIs, size under 1.5 MB, noscript present; a test reads `.kiro/steering/` and checks the three files and their front matter; all existing tests pass.
+    - _Requirements: R27.1, R27.2, R27.3, R27.4_

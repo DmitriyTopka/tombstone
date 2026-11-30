@@ -286,3 +286,8 @@ Cost: about 39 credits for tasks 29 to 34.6 (/usage 355.67 to 394.37).
 
 37: the first screen explains its own numbers, after an outside tester (rose050505, a Kiroween entrant, in a test swap) read the 0.80 stop at a 0.75 cap as a failed cap. A line under both cap controls says the stop lands on the first step over the cap, the STOP panel names the cap, a legend says what est. and live mean, and the captions sit on a dark backing. 37.3: a browser check by Claude found the legend cut off at the left edge at 1440 px; Kiro capped its width. 730 tests. 37.4: the same tester found the skull covering the start of the caption at 1024 px; Kiro traced it to a stacking context on the run block and the extra page width to the stones row, not the fog, and fixed both. 732 tests.
 Cost: about 12.06 credits for 35 to 36.4 (/usage 394.37 to 406.43).
+
+## Task 38, 30 November
+
+38: the page link now shows a preview. `tombstone graveyard --site URL` writes the description, Open Graph and Twitter card tags, with the existing 1280x800 screenshot as the image; without `--site` only the description tag is written. The steering moved from one file to three: `project.md` (always), `graveyard-page.md` for the page code and `docs/`, and `testing.md` for `tests/`, both loaded by file match. No rule was dropped. 738 tests.
+Cost: 0.90 credits for 38 to 38.3 (/usage 412.74 to 413.65).
