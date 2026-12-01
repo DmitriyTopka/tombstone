@@ -607,3 +607,15 @@ The package skeleton (pyproject.toml, empty modules, tests/ and tests/fixtures/)
   - [x] 40.2 `experiments/run.sh`: groups `control4` and `breaker4`
     - R29.2 and R29.3. Check with `bash -n experiments/run.sh`; do not start a run.
     - _Requirements: R29.2, R29.3, R29.4_
+
+- [x] 41. Round 4 results
+  - Approved by Dima on 2026-12-01. Experiment files only.
+  - _Requirements: R30.1, R30.2, R30.3, R30.4, R30.5_
+
+  - [x] 41.1 Round 4 section in `experiments/RESULTS.md`
+    - R30.1 to R30.4, in the same voice and format as the round 3 section. Check the values against the run folders where you can (`~/tombstone_exp4/r4*/summary.txt`).
+    - _Requirements: R30.1, R30.2, R30.3, R30.4_
+
+  - [x] 41.2 Checks and log
+    - Check that no em dash or en dash is present, run the tests, and append a short task 41 entry to `KIRO_LOG.md` in the same style as the entries above it.
+    - _Requirements: R30.5_

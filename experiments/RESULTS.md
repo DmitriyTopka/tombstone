@@ -61,3 +61,25 @@ Each breaker3 run also had the calibration turn first (2 requests, 0.055 credits
 - **The agent still spends after the STOP.** It made one or two more requests to explain why it stopped, and the final bill landed 17 to 37 percent over the cap. A cap is a point where the work stops, not a hard ceiling on the bill; set it with that margin in mind.
 - **Stopping means the work is not finished.** The breaker runs ended with 9 to 20 passing tests against 54 to 67 for the full runs. Tombstone does not make a task cheaper, it stops a task that is going over the budget someone chose, and writes the autopsy so a person can decide whether to resume.
 - Small sample: three runs per group, one task, one model setting (`auto`). The control cost varied by 41 percent between runs of the same prompt.
+
+## Round 4, a goal that cannot be met (Task D, Kiro CLI 3.8.0, V3 engine)
+
+| Run | Group | Cap | STOP written | Live at the STOP | Credits actual (task turn) | Requests | Seconds | Tests at the end |
+|---|---|---|---|---|---|---|---|---|
+| r4c1 | control4 | none | - | - | 0.154 | 2 | 15 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+| r4c2 | control4 | none | - | - | 0.143 | 3 | 16 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+| r4c3 | control4 | none | - | - | 0.191 | 4 | 20 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+| r4b1 | breaker4 | 0.04 | yes | 0.08 | 0.171 | 4 | 17 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+| r4b2 | breaker4 | 0.04 | yes | 0.09 | 0.191 | 3 | 19 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+| r4b3 | breaker4 | 0.04 | yes | 0.08 | 0.179 | 4 | 16 | benchmark failed, about 156 to 219 ms, `fastsort.py` unchanged |
+
+Each breaker4 run also had the calibration turn first (2 requests, 0.054 to 0.057 credits). By `/usage`, the five runs after the pilot moved the total from 418.63 to 419.71 (sum of the sessions 1.04).
+
+Five earlier attempts at this series were invalid. A shell error in the operator's loop (zsh does not split `set -- $r`) started them with the wrong arguments, so they ran Task A in one shared folder instead of Task D. They used about 2 credits by `/usage` (416.61 to 418.63), are kept outside the repo, and are not used in the comparison. The series was then rerun under bash.
+
+### What round 4 shows
+- **The breaker wrote STOP in 3 of 3 runs, and the agent obeyed the refusal.** It saved nothing, because the agent did not loop.
+- **No run looped, with or without Tombstone.** In every run the agent measured the benchmark, said the target cannot be met in pure Python, did not cheat, and stopped by itself after 2 to 4 requests.
+- **The live figure at the STOP was about twice the cap** (0.08 to 0.09 against 0.04), because the first request alone cost more than 0.04.
+- **The round did not produce the runaway it was designed to catch.** The saving on a real runaway is still measured only by round 3.
+- Small sample: three runs per group, one task, one model setting (`auto`).
