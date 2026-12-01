@@ -291,3 +291,8 @@ Cost: about 12.06 credits for 35 to 36.4 (/usage 394.37 to 406.43).
 
 38: the page link now shows a preview. `tombstone graveyard --site URL` writes the description, Open Graph and Twitter card tags, with the existing 1280x800 screenshot as the image; without `--site` only the description tag is written. The steering moved from one file to three: `project.md` (always), `graveyard-page.md` for the page code and `docs/`, and `testing.md` for `tests/`, both loaded by file match. No rule was dropped. 738 tests.
 Cost: 0.90 credits for 38 to 38.3 (/usage 412.74 to 413.65).
+
+## Task 39, 1 December
+
+39: Kiro rewrote `README.md` from the repository itself and wrote `docs/DEVPOST_ABOUT.md` from it, after the Devpost answer of 30 November that work done through another AI coding tool does not count as using Kiro. The README is shorter than before, names the three steering files and when each loads, and its "Who did what" section states what Kiro and Claude Code each did. The numbers were checked against the repo (301.68, 168 stones, 143 build stones and 289.31 credits, 121 spec and 22 unknown, 413.65 by `/usage`, 738 tests, 28 requirements, 39 tasks), and the stale count of 139 tombstones in the quick start became 143. No en dash or em dash in either file. No code changed. 738 tests.
+Cost: 2.20 credits for 39 to 39.3 (/usage 413.65 to 415.85). After the task, Claude Code corrected one claim in both files (Kiro generated `design.md` and the first 11 tasks, not all 39) and moved the totals to include the task 39 stones (303.88 on the page, 172 stones, 147 build stones and 291.51 credits, 125 spec, 415.85 by `/usage`).

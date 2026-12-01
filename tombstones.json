@@ -4290,6 +4290,126 @@
           "unpriced_reason": null
         }
       ]
+    },
+    {
+      "id": "tombstone/39",
+      "task_id": "39",
+      "name": "Kiro rewrites the README and the Devpost text",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 9,
+      "estimate": 0.4994,
+      "actual": 0.5508,
+      "minutes": 0.452,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_3fb367d4-d350-4e4d-9bd5-ae63446849e6",
+          "turn_id": "af1cf195-9df7-4bee-8c76-66224ca77540",
+          "requests": 9,
+          "estimate": 1.9974,
+          "actual": 2.2033,
+          "minutes": 1.808,
+          "start": "2026-12-01T07:59:19.440000Z",
+          "end": "2026-12-01T08:01:07.921000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/39.1",
+      "task_id": "39.1",
+      "name": "Rewrite `README.md`",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 9,
+      "estimate": 0.4994,
+      "actual": 0.5508,
+      "minutes": 0.452,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_3fb367d4-d350-4e4d-9bd5-ae63446849e6",
+          "turn_id": "af1cf195-9df7-4bee-8c76-66224ca77540",
+          "requests": 9,
+          "estimate": 1.9974,
+          "actual": 2.2033,
+          "minutes": 1.808,
+          "start": "2026-12-01T07:59:19.440000Z",
+          "end": "2026-12-01T08:01:07.921000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/39.2",
+      "task_id": "39.2",
+      "name": "Write `docs/DEVPOST_ABOUT.md`",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 9,
+      "estimate": 0.4994,
+      "actual": 0.5508,
+      "minutes": 0.452,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_3fb367d4-d350-4e4d-9bd5-ae63446849e6",
+          "turn_id": "af1cf195-9df7-4bee-8c76-66224ca77540",
+          "requests": 9,
+          "estimate": 1.9974,
+          "actual": 2.2033,
+          "minutes": 1.808,
+          "start": "2026-12-01T07:59:19.440000Z",
+          "end": "2026-12-01T08:01:07.921000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/39.3",
+      "task_id": "39.3",
+      "name": "Checks and log",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 9,
+      "estimate": 0.4994,
+      "actual": 0.5508,
+      "minutes": 0.452,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_3fb367d4-d350-4e4d-9bd5-ae63446849e6",
+          "turn_id": "af1cf195-9df7-4bee-8c76-66224ca77540",
+          "requests": 9,
+          "estimate": 1.9974,
+          "actual": 2.2033,
+          "minutes": 1.808,
+          "start": "2026-12-01T07:59:19.440000Z",
+          "end": "2026-12-01T08:01:07.921000Z",
+          "share": 0.25,
+          "unpriced_reason": null
+        }
+      ]
     }
   ]
 }

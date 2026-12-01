@@ -579,3 +579,19 @@ The package skeleton (pyproject.toml, empty modules, tests/ and tests/fixtures/)
   - [x] 38.3 Tests
     - With `--site https://example.test/x/` every R27.1 tag is present once with the right value and is escaped; `og:image` is `https://example.test/x/img/graveyard.png`; without `--site` only the description tag is added; the description is under 200 characters with no em dash or en dash; no network APIs, size under 1.5 MB, noscript present; a test reads `.kiro/steering/` and checks the three files and their front matter; all existing tests pass.
     - _Requirements: R27.1, R27.2, R27.3, R27.4_
+
+- [x] 39. Kiro rewrites the README and the Devpost text
+  - Devpost guidance of 2026-11-30 and 2026-12-01, approved by Dima on 2026-12-01. Text only.
+  - _Requirements: R28.1, R28.2, R28.3, R28.4, R28.5_
+
+  - [x] 39.1 Rewrite `README.md`
+    - R28.1 to R28.3. Read the current README, then the repository files it describes, and write the new one.
+    - _Requirements: R28.1, R28.2, R28.3_
+
+  - [x] 39.2 Write `docs/DEVPOST_ABOUT.md`
+    - R28.4.
+    - _Requirements: R28.4_
+
+  - [x] 39.3 Checks and log
+    - Check every number in both files against the files in the repo, check that no em dash or en dash is present, run the tests, and append a short task 39 entry to `KIRO_LOG.md` in the same style as the entries above it.
+    - _Requirements: R28.1, R28.5_
