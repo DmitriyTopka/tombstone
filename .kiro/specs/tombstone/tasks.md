@@ -595,3 +595,15 @@ The package skeleton (pyproject.toml, empty modules, tests/ and tests/fixtures/)
   - [x] 39.3 Checks and log
     - Check every number in both files against the files in the repo, check that no em dash or en dash is present, run the tests, and append a short task 39 entry to `KIRO_LOG.md` in the same style as the entries above it.
     - _Requirements: R28.1, R28.5_
+
+- [x] 40. Round 4 protocol and script (before any run)
+  - Approved by Dima on 2026-12-01. Experiment files only.
+  - _Requirements: R29.1, R29.2, R29.3, R29.4_
+
+  - [x] 40.1 Protocol section in `experiments/PROTOCOL.md`
+    - R29.1 and R29.2, in the same voice as the sections above it.
+    - _Requirements: R29.1, R29.2_
+
+  - [x] 40.2 `experiments/run.sh`: groups `control4` and `breaker4`
+    - R29.2 and R29.3. Check with `bash -n experiments/run.sh`; do not start a run.
+    - _Requirements: R29.2, R29.3, R29.4_

@@ -4410,6 +4410,96 @@
           "unpriced_reason": null
         }
       ]
+    },
+    {
+      "id": "tombstone/40",
+      "task_id": "40",
+      "name": "Round 4 protocol and script (before any run)",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 6,
+      "estimate": 0.3976,
+      "actual": 0.1962,
+      "minutes": 0.2143,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_053cd06d-2cf2-4397-8ae5-37b69341487e",
+          "turn_id": "6bb38562-608d-45ab-8ddf-29a71680cb4e",
+          "requests": 6,
+          "estimate": 1.1929,
+          "actual": 0.5888,
+          "minutes": 0.6429,
+          "start": "2026-12-01T08:12:55.894000Z",
+          "end": "2026-12-01T08:13:34.468000Z",
+          "share": 0.3333,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/40.1",
+      "task_id": "40.1",
+      "name": "Protocol section in `experiments/PROTOCOL.md`",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 6,
+      "estimate": 0.3976,
+      "actual": 0.1962,
+      "minutes": 0.2143,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_053cd06d-2cf2-4397-8ae5-37b69341487e",
+          "turn_id": "6bb38562-608d-45ab-8ddf-29a71680cb4e",
+          "requests": 6,
+          "estimate": 1.1929,
+          "actual": 0.5888,
+          "minutes": 0.6429,
+          "start": "2026-12-01T08:12:55.894000Z",
+          "end": "2026-12-01T08:13:34.468000Z",
+          "share": 0.3333,
+          "unpriced_reason": null
+        }
+      ]
+    },
+    {
+      "id": "tombstone/40.2",
+      "task_id": "40.2",
+      "name": "`experiments/run.sh`: groups `control4` and `breaker4`",
+      "spec": "tombstone",
+      "task_type": "other",
+      "engine": "v3",
+      "model": "auto",
+      "requests": 6,
+      "estimate": 0.3976,
+      "actual": 0.1962,
+      "minutes": 0.2143,
+      "outcome": "finished",
+      "false_positive": null,
+      "date": "2026-12-01",
+      "turns": [
+        {
+          "session_id": "sess_053cd06d-2cf2-4397-8ae5-37b69341487e",
+          "turn_id": "6bb38562-608d-45ab-8ddf-29a71680cb4e",
+          "requests": 6,
+          "estimate": 1.1929,
+          "actual": 0.5888,
+          "minutes": 0.6429,
+          "start": "2026-12-01T08:12:55.894000Z",
+          "end": "2026-12-01T08:13:34.468000Z",
+          "share": 0.3333,
+          "unpriced_reason": null
+        }
+      ]
     }
   ]
 }
