@@ -17,7 +17,7 @@
 >
 > A prompt is not a breaker. That run was in Kiro Web, which Tombstone does not watch; Tombstone holds the same line for Kiro CLI, outside the model.
 
-Built for Kiroween 2026, Costume Contest. MIT. Tested on Kiro CLI 3.0.0 and 3.1.0 (V3 engine), the live process kill on 3.5.0, the cost experiment on 3.6.0, macOS. CI runs the tests on Linux and macOS with Python 3.11 and 3.12. No dependencies outside the standard library.
+Built for Kiroween 2026, Costume Contest. MIT. Tested on Kiro CLI 3.0.0 and 3.1.0 (V3 engine), the live process kill on 3.5.0, the cost experiment on 3.6.0 and 3.8.0, macOS. CI runs the tests on Linux and macOS with Python 3.11 and 3.12. No dependencies outside the standard library.
 
 ## The graveyard page
 
@@ -172,7 +172,7 @@ The 153 tombstones in [tombstones.json](tombstones.json) add up to 292.66 credit
 ### How we used Kiro
 
 - **CLI.** Kiro CLI 3.0.0, later 3.1.0, V3 engine, model `auto`.
-- **Spec-driven development.** 39 top-level tasks with subtasks. When the CLI moved to 3.0.0 mid-build, we rewrote the requirements for V3 and Kiro regenerated the design and tasks.
+- **Spec-driven development.** 41 top-level tasks with subtasks. When the CLI moved to 3.0.0 mid-build, we rewrote the requirements for V3 and Kiro regenerated the design and tasks.
 - **Hooks.** Shell command hooks only, no agent hooks, so the breaker costs nothing: `PreToolUse`, `PostToolUse`, `Stop`, `UserPromptSubmit`, `SessionStart` and the two task hooks. All seven run in this repo during its own build: see [`.kiro/hooks/`](.kiro/hooks/), with the caps in [`tombstone.toml`](tombstone.toml).
 - **Steering.** `.kiro/steering/` has three files. `project.md` (stack, style, hard rules, dogfood rules) is always loaded. `graveyard-page.md` loads when the agent works on `src/tombstone/tombstones.py` or `docs/`. `testing.md` loads for `tests/`. A fourth file, `tombstone.md`, is written by `init` into a user's project. It asks the agent to call `get_budget` before a task and to stop and ask a human when the budget is short.
 - **MCP.** `get_budget`, a stdio server on the standard library. It answers `initialize` in about 45 ms. This repo starts it from [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json).
@@ -201,7 +201,7 @@ Kiro bills in credits, and the team has said there is no external circuit breake
 - On a normal 12-step task with a cap of 0.30 credits, the breaker wrote `STOP` 9 seconds in. The next tool call was refused and the agent stopped. The run cost 0.33 credits.
 - The final test pass found that, with the watcher service off, the estimate was never calibrated and came out about twice the real price. The fix moved the median error from about 65 to 26 percent.
 - We checked by hand that the breaker is free: `/usage` read 222.86 before and after five balance probes, a hook call, a cost report and a `get_budget` call.
-- A written-before-the-run experiment in three rounds, failures kept in ([experiments/RESULTS.md](experiments/RESULTS.md)). Round 1: the breaker missed 3 of 3, because it had learned its price from one cheap turn. Task 24 then read Kiro's own running total (`creditSplit`) instead. Round 2: it caught 3 of 3 but saved nothing on a five-request task. Round 3, a long task: it caught 3 of 3 and the task cost 1.27 credits on average against 5.16 without it.
+- A written-before-the-run experiment in four rounds, failures kept in ([experiments/RESULTS.md](experiments/RESULTS.md)). Round 1: the breaker missed 3 of 3, because it had learned its price from one cheap turn. Task 24 then read Kiro's own running total (`creditSplit`) instead. Round 2: it caught 3 of 3 but saved nothing on a five-request task. Round 3, a long task: it caught 3 of 3 and the task cost 1.27 credits on average against 5.16 without it. Round 4, a goal that cannot be met: the breaker wrote STOP in 3 of 3 but saved nothing, because Kiro gave up by itself after 2 to 4 requests in every run, with or without Tombstone.
 
 ## What we learned
 

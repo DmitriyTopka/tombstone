@@ -42,7 +42,7 @@ The 153 tombstones of the build add up to 292.66 credits (actual): 131 spec task
 - A normal 12-step task with a cap of 0.30 credits: STOP came 9 seconds in, the next tool call was refused, and the run cost 0.33 credits (actual).
 - We removed the hook on purpose to see the backstop alone. The watcher wrote STOP 8 s into a looping audit and 7 s later ended the `kiro-cli` tree (3 processes, SIGTERM).
 - `/usage` read 222.86 before and after five balance probes, a hook call, a cost report and a `get_budget` call, so the breaker is free.
-- A written-before-the-run experiment in three rounds, failures kept in. Round 1: the breaker missed 3 of 3. Round 2: it caught 3 of 3 but saved nothing on a five-request task. Round 3, a long task: it caught 3 of 3, and the task cost 1.27 credits on average (actual) against 5.16 without it.
+- A written-before-the-run experiment in four rounds, failures kept in. Round 1: the breaker missed 3 of 3. Round 2: it caught 3 of 3 but saved nothing on a five-request task. Round 3, a long task: it caught 3 of 3, and the task cost 1.27 credits on average (actual) against 5.16 without it. Round 4, a goal that cannot be met: the breaker wrote STOP in 3 of 3 but saved nothing, because Kiro gave up by itself after 2 to 4 requests in every run, with or without Tombstone.
 
 ## What we learned
 
