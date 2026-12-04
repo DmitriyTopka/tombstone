@@ -167,7 +167,7 @@ The 153 tombstones in [tombstones.json](tombstones.json) add up to 292.66 credit
 
 - **Kiro CLI** wrote all product code in `src/` and all tests in `tests/`, one spec task at a time. Each task's prompt, result and price is in [KIRO_LOG.md](KIRO_LOG.md).
 - **Claude Code (Anthropic)** was used around Kiro. It drafted requirement and task text that Dima approved, ran each `kiro-cli` task, did the browser checks, made the commits, and wrote earlier versions of this README, `KIRO_LOG.md`, the blog and the video edit. That is why most commits carry a `Co-Authored-By: Claude` line. The line marks who made the commit, not who wrote the code.
-- **Kiro rewrote this README and the Devpost text** (`docs/DEVPOST_ABOUT.md`) on 1 December 2026, in task 39. The Devpost organizers answered on 30 November that work done through another AI coding tool does not count as using Kiro, and asked for the parts written with the other assistant to be rebuilt in Kiro and still disclosed.
+- **Kiro rewrote this README and the Devpost text** (`docs/DEVPOST_ABOUT.md`) on 1 December 2026, in task 39. The Devpost organizers answered on 30 November that work done through another AI coding tool does not count as using Kiro, and asked for the parts written with the other assistant to be rebuilt in Kiro and still disclosed. After task 39, Claude Code made a few small hand edits to keep the text in step with later work: it corrected one claim about who generated the tasks, moved the totals after tasks 40 and 41, added the one-line round 4 summary and the CLI version, and wrote the short round 4 pilot note in `experiments/PROTOCOL.md`. Each one is a separate commit (acd4dec, 07aa7e8, 4fdc688, d18f850).
 
 ### How we used Kiro
 
